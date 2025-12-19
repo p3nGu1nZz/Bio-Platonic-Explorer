@@ -1,0 +1,5 @@
+{
+  "name": "Bio-Platonic Explorer",
+  "description": "An interactive lesson exploring the intersection of biology, philosophy, and mathematics based on the work of Michael Levin and David Resnik. Features a Socratic AI tutor and interactive concept maps.",
+  "requestFramePermissions": []
+}
