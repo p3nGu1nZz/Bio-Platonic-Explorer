@@ -3,275 +3,256 @@ import { LessonSection } from './types';
 export const LESSON_DATA: LessonSection[] = [
   {
     id: 'intro',
-    title: 'The Mystery of Morphogenesis',
+    title: 'The Xenobot Anomaly',
     imagePrompt: "A microscope view of Xenobots: small, spherical clusters of cells moving with purpose, contrasted against a blueprint of a frog.",
-    content: `
-### The Xenobot Paradox
-
-Biologists have long operated under the assumption that **DNA** provides the complete blueprint for life. The theory suggests that if you have the genome, you have the organism. However, recent experiments have thrown a wrench into this machinery.
-
-**The Experiment:**
-Scientists took skin cells from frog embryos and liberated them from the rest of the animal.
+    introContent: `
+### Novel Life Forms
+We begin with a fundamental biological mystery: **Xenobots**.
+Scientists created these synthetic life forms by liberating skin cells from frog embryos.
 *   **Genetically:** They are 100% frog.
-*   **Environmentally:** They are in a simple saline solution.
-*   **Behaviorally:** They do not build a frog. They form **Xenobots**.
+*   **Environmentally:** They are in simple saline.
+*   **Behaviorally:** They act nothing like frogs. They use cilia to swim, navigate mazes, and even replicate kinematically (pushing loose cells into piles to build new bots).
 
-### New Behaviors, No Evolutionary History
-
-These Xenobots exhibit remarkable capabilities that were never selected for in the frog's evolutionary history:
-1.  **Locomotion:** They use cilia to swim and navigate their environment.
-2.  **Kinematic Self-Replication:** They can push loose cells together to build *other* Xenobots.
-3.  **Self-Repair:** If cut in half, they seal back up and continue working.
-
-**The Central Question:**
-If this specific behavior (being a Xenobot) isn't explicitly coded in the frog genome, and evolution didn't select for "Xenobot-ness," where does the instruction set come from?
-
-### The Platonic Hypothesis
-
-Dr. Michael Levin and philosopher David Resnik propose a bold, controversial hypothesis:
-Biological systems don't just follow a script; they **navigate a space**.
-They propose that morphogenesis (the creation of shape) involves accessing a **Platonic Space**—a non-physical realm of mathematical truths and potential forms that exists independently of the physical world.
-
-**Summary:**
-Life may be less about "inventing" solutions via random mutation, and more about "discovering" pre-existing mathematical forms that act as attractors in a possibility space.
+### The Missing Blueprint
+Standard biology relies on the genome to explain form. But the frog genome encodes for a "sitting-still skin cell," not a "swimming Xenobot."
     `,
-    keyConcepts: ['Xenobots', 'Morphogenesis', 'Information Source', 'Platonic Space'],
+    outroContent: `
+### The Information Gap
+If the "blueprint" for this behavior isn't in the DNA (evolutionary history) and isn't in the environment, **where did the information come from?**
+
+Dr. Michael Levin proposes that biological systems don't just follow a genetic recipe; they possess the agency to navigate a **Platonic Space** of possibilities—discovering new forms that evolution never explicitly selected for.
+    `,
+    keyConcepts: ['Xenobots', 'Missing Information', 'Agency', 'Morphospace'],
     playgroundMode: 'AGGREGATION',
     quiz: {
       id: 'q1',
-      question: "Why do Xenobots challenge standard evolutionary theory?",
+      question: "Why do Xenobots present a problem for the standard 'DNA-as-blueprint' theory?",
       options: [
-        "They are made of metal, not cells.",
-        "They exhibit complex behaviors not present in their evolutionary history (frog ancestry).",
-        "They have a hidden second genome inside their nucleus.",
-        "They are directly controlled by nano-magnets."
+        "They die immediately in saline.",
+        "They exhibit complex behaviors (swimming, replicating) that were never selected for in their evolutionary history.",
+        "They turn into tadpoles too quickly.",
+        "They require computer chips to move."
       ],
       correctIndex: 1,
-      explanation: "Xenobots show that cells have latent competencies to form new shapes and behaviors (like kinematic replication) that natural selection never explicitly optimized for."
+      explanation: "The Xenobot morphology and behavior appear without evolutionary pressure or genetic programming specific to that form, suggesting an alternative source of patterning."
     }
   },
   {
-    id: 'history',
-    title: 'Plato, Aristotle, and the Ghost in the Machine',
-    imagePrompt: "A split composition: On the left, Plato pointing up to abstract geometric forms floating in the sky. On the right, Aristotle examining a biological specimen, pointing down to the form within the matter.",
-    content: `
-### The Battle of Forms
+    id: 'plato_cave',
+    title: 'Plato’s Cave & The Forms',
+    imagePrompt: "Illustration of Plato's Allegory of the Cave: Prisoners looking at shadows on a wall, while a philosopher climbs out to see the true Sun and Forms.",
+    introContent: `
+### The World of Shadows
+To understand "Platonic Space," we must visit **Plato's Allegory of the Cave**.
+Plato imagined prisoners chained in a cave, seeing only shadows cast on a wall. To them, the shadows are reality.
+But if a prisoner escaped, they would see the objects casting the shadows and eventually the Sun itself.
 
-To understand where biology might be heading, we must understand where philosophy has been. The debate over "Form" is thousands of years old.
-
-### 1. Plato: The Transcendent Realm
-Plato believed that the physical world is just a shadow of a higher reality.
-*   **The Forms:** Perfect, abstract templates (like the Perfect Circle or the Idea of a Horse) exist in a timeless realm outside space and time.
-*   **Knowledge:** We don't invent math; we "remember" or discover it from this realm.
-
-### 2. Aristotle: Form in Matter
-Aristotle rejected the separate realm. He believed forms exist *immanently*—inside the things themselves. Crucially, he introduced **Teleology**:
-*   **Final Cause:** The *goal* or purpose of a system (e.g., the acorn's goal is to become an oak).
-*   **Formal Cause:** The structural pattern guiding development.
-
-### 3. The Scientific Revolution & Darwin
-Modern science largely discarded Aristotle's "goals" in favor of **Mechanism** (Efficient Causes).
-*   **The Clockwork Universe:** Physics explains *how* things move, not *why*.
-*   **Darwin:** He dealt the final blow to teleology in biology. He argued that biological form is a **historical accident**. There is no pre-existing "perfect horse"; there is just a lineage of survivors shaped by random mutation and selection.
-
-### The Resnik-Levin Synthesis
-Levin and Resnik are effectively reviving a **mathematical Platonism** within biology. They argue that while Darwin explains the *selection* of forms, he doesn't explain the *origin* of the forms themselves. The "forms" (stable attractors) might exist in a mathematical space waiting to be found.
-
-**Summary:**
-We are moving from a view of biology as "historical accident" back to a view where biology interacts with objective, pre-existing mathematical laws.
+### The Realm of Forms
+Plato argued that our physical world (the cave) is just a shadow of a higher reality: the **Realm of Forms**.
+*   **Particulars:** This specific apple (rots, changes).
+*   **Form:** The "Perfect Apple" or "Roundness" (eternal, unchanging).
     `,
-    keyConcepts: ['Theory of Forms', 'Teleology', 'Efficient vs. Final Causes', 'Historical Contingency'],
+    outroContent: `
+### Biology's "Sun"
+Levin suggests that biological shapes (morphologies) are like these Forms. They exist **outside of space and time** and **independently** of the material world.
+Organisms don't invent the "form of a hand" or "the form of a sphere"; they *instantiate* these pre-existing mathematical realities.
+    `,
+    keyConcepts: ['Allegory of the Cave', 'Realm of Forms', 'Particulars vs Universals', 'Independent Existence'],
     playgroundMode: 'FORMS',
     quiz: {
       id: 'q2',
-      question: "In the context of this theory, how is the 'Platonic' view different from the standard 'Darwinian' view?",
+      question: "According to Plato, what is the relationship between the 'Forms' and the physical world?",
       options: [
-        "It denies that evolution happens.",
-        "It suggests forms are just accidents of history with no underlying rules.",
-        "It proposes that evolution is an exploration of a pre-existing, structured mathematical space.",
-        "It claims biology is purely based on physics and chemistry without math."
+        "Forms are ideas we create in our brains.",
+        "Forms are physical objects found in space.",
+        "Forms are eternal truths existing outside space/time; the physical world is just a shadow of them.",
+        "Forms are created by evolution."
       ],
       correctIndex: 2,
-      explanation: "While Darwin emphasized historical accident and randomness, the Platonic view suggests math creates a 'superstructure' of possibilities (like stable shapes) that evolution discovers."
+      explanation: "Plato believed Forms are the objective, non-material reality (the 'Sun') that gives shape to the transient physical world (the 'Shadows')."
     }
   },
   {
-    id: 'mechanisms',
-    title: 'The Interface: Bioelectricity',
-    imagePrompt: "A glowing, blue and purple network of cells connected by gap junctions, resembling a neural network or a circuit board, with signals pulsing between them.",
-    content: `
-### How Do Cells Access Math?
+    id: 'meno_apriori',
+    title: 'Inborn Knowledge (The Meno)',
+    imagePrompt: "Socrates drawing a square in the sand for a slave boy, demonstrating that the boy 'remembers' geometry without being taught.",
+    introContent: `
+### The Slave Boy Experiment
+In Plato's dialogue *Meno*, Socrates calls upon an uneducated slave boy. Through a series of questions, Socrates guides the boy to prove a geometric theorem (doubling the area of a square).
 
-If Platonic Space is abstract (made of mathematical truths), how do wet, squishy, physical cells interact with it? They need an interface.
-
-### The Hardware: Gap Junctions
-Most cells in your body are connected by **Gap Junctions**—tiny protein tunnels that allow ions (electricity) and small molecules to pass freely between neighbors.
-*   **Logic Gates:** These connections can open or close, acting like transistors.
-*   **The Network:** This creates a bioelectric network that spans the entire tissue, not just the brain.
-
-### The Software: Navigating Morphospace
-Think of the bioelectric network as a computer that runs a "navigation" algorithm.
-1.  **The Map:** Mathematics dictates which shapes are stable (e.g., a sphere, a tube, a fractal). This is the "Superstructure."
-2.  **The Compass:** Voltage gradients across the tissue tell the cells where they are relative to the target shape.
-3.  **The Steering:** Cells adjust their proliferation and migration to move the whole system closer to the target "attractor" in Platonic space.
-
-**Constraint vs. Possibility:**
-Just as math constrains a honeycomb to be hexagonal (for efficiency), the laws of physics and computation constrain what biological shapes are possible. The cells use bioelectricity to find the "optimal" solutions within these constraints.
-
-**Summary:**
-Bioelectricity is the language cells use to communicate and compute their position within the mathematical possibility space (Morphospace).
+**The Conclusion:**
+The boy wasn't "taught" the math. He didn't learn it from experience. He **recollected** it.
+Plato called this **Anamnesis**—the idea that the soul possesses **A Priori** knowledge (knowledge independent of experience) before birth.
     `,
-    keyConcepts: ['Bioelectricity', 'Gap Junctions', 'Mathematical Superstructure', 'Top-Down Causation'],
-    playgroundMode: 'NETWORK',
-    quiz: {
-      id: 'q3',
-      question: "What is the primary physical mechanism proposed for cells to 'compute' their shape?",
-      options: [
-        "Quantum tunneling in microtubules",
-        "Bioelectric networks utilizing voltage gradients and gap junctions",
-        "The magnetic field of the earth",
-        "Rapid DNA mutation and selection"
-      ],
-      correctIndex: 1,
-      explanation: "Levin's work emphasizes that non-neural bioelectricity (voltage gradients) provides the instructional cues for growth and form."
-    }
-  },
-  {
-    id: 'phil_math',
-    title: 'The Reality of Abstraction',
-    imagePrompt: "A surreal landscape where mathematical symbols (integers, geometry) are embedded in the rock and sky, suggesting they are as real as the physical ground.",
-    content: `
-### The Indispensability of Math
-
-To accept this biological theory, one must grapple with a deep question in the **Philosophy of Mathematics**: Are numbers real?
-
-### Realism (Platonism) vs. Anti-Realism
-*   **Anti-Realism:** Math is just a language we invented to describe the world. It exists only in our heads.
-*   **Realism (Platonism):** Math exists independently of us. The number "7" was prime before the universe began, and it will be prime after the universe ends.
-
-### The Indispensability Argument
-Philosophers Quine and Putnam proposed a famous argument:
-1.  We are committed to the existence of entities that are indispensable to our best scientific theories.
-2.  Mathematical objects are indispensable to physics (and now, biology).
-3.  **Therefore, we must acknowledge that mathematical objects are real.**
-
-### Why It Matters for Biology
-If math is just a "useful fiction," then saying cells "navigate mathematical space" is just a metaphor.
-But if math is **real**, then it can exert **causal influence**. The structure of the number line or geometry literally shapes the development of the embryo, just as gravity shapes the motion of a planet.
-
-**Summary:**
-The Levin-Resnik hypothesis relies on **Mathematical Realism**. It posits that the "forms" are real objects in the universe's structure, not just helpful descriptions in a textbook.
+    outroContent: `
+### Cellular Recollection
+Levin applies this to biology. Just as the boy "recovers" geometric truths he never learned, cells "recover" morphological truths they never evolved.
+The "knowledge" of how to be a Xenobot is **inborn** in the laws of physics and math, waiting to be triggered, much like the geometry was waiting in the boy's mind.
     `,
-    keyConcepts: ['Mathematical Realism', 'Anti-Realism', 'Indispensability Argument', 'Ontology'],
+    keyConcepts: ['Meno', 'Anamnesis (Recollection)', 'A Priori Knowledge', 'Inborn Patterns'],
     playgroundMode: 'MATH',
     quiz: {
+      id: 'q3',
+      question: "What does 'A Priori' knowledge mean in this context?",
+      options: [
+        "Knowledge gained from reading books.",
+        "Knowledge that is objectively true and independent of physical experience.",
+        "Knowledge that is invented by society.",
+        "Knowledge encoded strictly in DNA."
+      ],
+      correctIndex: 1,
+      explanation: "A Priori knowledge (like math or logic) is considered structurally true regardless of human experience or physical existence."
+    }
+  },
+  {
+    id: 'aristotle_causes',
+    title: 'Aristotle’s Four Causes',
+    imagePrompt: "A diagram comparing Plato (forms in sky) vs Aristotle (forms in the apple), with labels for Material, Efficient, Formal, and Final causes.",
+    introContent: `
+### Form in Matter
+Aristotle objected to Plato's separate "Realm." He believed forms exist *in* the things themselves (Hylomorphism). However, he systematized how we explain *why* things exist using **The Four Causes**:
+
+1.  **Material Cause:** What is it made of? (Bronze / Proteins)
+2.  **Efficient Cause:** What forces shaped it? (Sculptor / Metabolism)
+3.  **Formal Cause:** What is its shape/structure? (Statue / Anatomy)
+4.  **Final Cause:** What is its goal/purpose? (To honor Athena / To pump blood)
+    `,
+    outroContent: `
+### The Great Rejection
+The Scientific Revolution discarded **Final Causes** (Teleology) from physics. We explain a falling rock by gravity (efficient cause), not because "it wants to be on the ground."
+**The Levin Shift:**
+Biology tried to copy physics by banning Teleology. Levin argues we *must* bring back **Formal and Final Causes** to explain life. Cells are goal-seeking agents, not just clockwork mechanisms.
+    `,
+    keyConcepts: ['Material Cause', 'Efficient Cause', 'Formal Cause', 'Final Cause', 'Teleology'],
+    playgroundMode: 'FORMS',
+    quiz: {
       id: 'q4',
-      question: "What does the 'Indispensability Argument' conclude about mathematical objects?",
+      question: "Which of Aristotle's causes did modern physics largely reject, but Levin argues is essential for biology?",
       options: [
-        "They are beautiful but imaginary.",
-        "They must be considered real because science cannot function without them.",
-        "They are cultural constructs created by humans.",
-        "They only exist in the quantum realm."
-      ],
-      correctIndex: 1,
-      explanation: "The argument posits that we cannot separate the 'physical' parts of our scientific theories from the 'mathematical' parts; if we trust the science, we must grant ontology (reality) to the math."
-    }
-  },
-  {
-    id: 'cognition',
-    title: 'The Cognitive Light Cone',
-    imagePrompt: "A diagram showing a single cell with a small cone of light, next to a large cluster of cells emitting a massive, wide cone of light, representing expanded awareness.",
-    content: `
-### Defining the Self
-
-What distinguishes a pile of cells from a "Self"? Dr. Levin argues it is the scale of its goals.
-
-### The Concept of the Light Cone
-In physics, a light cone defines what you can see and influence. Levin adapts this for cognition:
-*   **The Unicellular Cone:** A single bacterium cares about *here* (local sugar concentration) and *now* (immediate survival). Its cognitive horizon is tiny.
-*   **The Multicellular Cone:** When cells connect via gap junctions, they share information instantly. "My sugar" becomes "Our sugar." "My voltage" becomes "Our voltage."
-
-### Scaling Up Intelligence
-As the network grows, the system is able to represent larger and more distant goals.
-*   **Organ Scale:** The liver knows how to filter blood (a function no single cell understands).
-*   **Organism Scale:** The human knows how to plan for retirement 30 years from now (a goal spanning vast time).
-
-### Cancer as Cognitive Collapse
-Cancer can be viewed as a shrinkage of the cognitive light cone. A cell stops listening to the network (gap junctions close). It forgets the large-scale goal (make a liver) and reverts to its unicellular goal (make more of me).
-
-**Summary:**
-Cognition is a continuum. By scaling up bioelectric networks, nature scales up the "Self," allowing simple matter to pursue complex, long-term goals in Platonic space.
-    `,
-    keyConcepts: ['Cognitive Light Cone', 'Gap Junctions', 'Collective Intelligence', 'Scale of Self'],
-    playgroundMode: 'NETWORK',
-    quiz: {
-      id: 'q5',
-      question: "According to the Cognitive Light Cone theory, what enables a system to pursue larger goals?",
-      options: [
-        "Having a larger brain.",
-        "Increased connectivity (gap junctions) that shares information across space and time.",
-        "More DNA mutations.",
-        "Moving faster."
-      ],
-      correctIndex: 1,
-      explanation: "Connectivity allows local information to be shared, effectively expanding the 'horizon of concern' (the light cone) for the collective system."
-    }
-  },
-  {
-    id: 'medicine',
-    title: 'Morphoceuticals: The Future of Repair',
-    imagePrompt: "A futuristic medical visualization showing a limb regrowing, with a glowing digital overlay representing the restored bioelectric pattern/blueprint.",
-    content: `
-### From Micromanagement to Orchestration
-
-Current molecular medicine is obsessed with the hardware: "Which protein binds to which receptor?" This is like trying to fix a buggy computer program by soldering the motherboard.
-
-### The Bioelectric Solution
-If biological shape is determined by a stored "target pattern" in the bioelectric network, we can treat birth defects and injury by editing the **software**.
-
-*   **The Strategy:** We don't need to know how to build an eye. We just need to trigger the "Build Eye" subroutine stored in the bioelectric memory.
-*   **Morphoceuticals:** These are drugs (ion channel openers/blockers) that don't target specific genes, but rather alter the bioelectric state of the tissue.
-
-### Applications
-1.  **Regenerative Medicine:** Instead of stitching on a limb, we reset the bioelectric state of the stump to "embryonic," prompting the cells to rebuild the limb themselves.
-2.  **Cancer Treatment:** Force the cancer cells to reopen their gap junctions. This expands their cognitive light cone, reminding them they are part of a body, causing them to normalize.
-
-**Summary:**
-The future of medicine lies in communicating with the collective intelligence of cells, giving them high-level commands (goals) rather than micromanaging their molecular machinery.
-    `,
-    keyConcepts: ['Morphoceuticals', 'Cancer as Dissociation', 'Top-Down Control', 'Pattern Memory'],
-    playgroundMode: 'REPAIR',
-    quiz: {
-      id: 'q6',
-      question: "How does a 'morphoceutical' approach differ from gene therapy?",
-      options: [
-        "It uses stronger chemicals.",
-        "It changes the DNA sequence permanently.",
-        "It targets the bioelectric state (the software/goals) rather than the genes (the hardware).",
-        "It relies on surgical intervention."
+        "Material Cause (Atoms)",
+        "Efficient Cause (Forces)",
+        "Final Cause (Goals/Teleology)",
+        "None of the above"
       ],
       correctIndex: 2,
-      explanation: "Morphoceuticals aim to edit the physiological state (the bioelectric pattern) that encodes the anatomical goal, leaving the genome alone."
+      explanation: "Physics focuses on 'how' (mechanism/efficient cause), but biology requires 'why/for what' (teleology/final cause) to explain things like regeneration."
+    }
+  },
+  {
+    id: 'teleology_history',
+    title: 'The Ghost of Teleology',
+    imagePrompt: "Sketches of comparative anatomy (skeletons of vertebrates) by Richard Owen or Cuvier, overlaying a geometric 'Archetype' pattern.",
+    introContent: `
+### The Search for Archetypes
+Even after the scientific revolution, biologists like **Georges Cuvier** and **Richard Owen** couldn't ignore the order in life. They proposed **Archetypes**—fundamental patterns (like the vertebrate skeleton) that exist pre-materially.
+
+**Evolution's Answer:**
+Darwin offered a mechanical explanation: Natural Selection. The "design" is just the survival of the fittest.
+    `,
+    outroContent: `
+### Selection vs. Origin
+Levin asks: "Evolution selects the survivors, but **what creates the options**?"
+Natural selection is a filter. But the *options* it filters (the stable mathematical forms) come from Platonic Space.
+Evolution is the search engine; Platonic Space is the internet it searches.
+    `,
+    keyConcepts: ['Archetypes', 'Cuvier & Owen', 'Natural Selection', 'Search Space'],
+    playgroundMode: 'AGGREGATION',
+    quiz: {
+      id: 'q5',
+      question: "How does Levin's view complement Darwinian evolution?",
+      options: [
+        "It replaces evolution entirely.",
+        "It suggests evolution generates the forms from scratch.",
+        "It proposes that evolution acts as a filter (selection) for forms that originate in Platonic Space.",
+        "It claims Darwin was a Platonist."
+      ],
+      correctIndex: 2,
+      explanation: "Evolution explains the survival (selection) of forms, but Platonic Space explains the origin (generation) of the stable forms available to be selected."
+    }
+  },
+  {
+    id: 'mechanism_pointer',
+    title: 'The Pointer: Bioelectricity',
+    imagePrompt: "A glowing, blue and purple network of cells connected by gap junctions, behaving like a radio receiver tuning into a signal.",
+    introContent: `
+### Connecting Mind and Matter
+If Minds (High-Agency Patterns) exist in Platonic Space, how does a physical body connect to them?
+Levin describes the body as a **Pointer** or Interface.
+
+**The Mechanism:**
+Cells connect via **Gap Junctions** to form a bioelectric network. The voltage patterns in this network determine which "Form" the system is currently pointing to.
+    `,
+    outroContent: `
+### Tuning the Radio
+Think of the body as a radio. The music (the form/mind) isn't *inside* the radio components. The radio just **tunes in** to the signal.
+*   **Change the hardware (Genes):** You build a better radio.
+*   **Change the software (Bioelectricity):** You tune to a different station (e.g., reprogram a worm to grow two heads without changing its DNA).
+    `,
+    keyConcepts: ['Pointers', 'Gap Junctions', 'Bioelectric Network', 'Radio Analogy'],
+    playgroundMode: 'NETWORK',
+    quiz: {
+      id: 'q6',
+      question: "In the 'Radio Analogy', what corresponds to the 'Station' or 'Music'?",
+      options: [
+        "The DNA sequence.",
+        "The proteins in the cell.",
+        "The Platonic Form/Pattern that the system is accessing.",
+        "The environment."
+      ],
+      correctIndex: 2,
+      explanation: "The body (radio) uses bioelectricity to tune into a specific Platonic Form (station), which provides the pattern for growth and behavior."
+    }
+  },
+  {
+    id: 'medicine_repair',
+    title: 'Future Medicine: Morphoceuticals',
+    imagePrompt: "A futuristic medical scan showing a tumor being 'normalized' back into healthy tissue by resetting its bioelectric pattern.",
+    introContent: `
+### From Hardware to Software
+Current medicine tries to fix the hardware (molecules/genes). This is hard.
+If Levin is right, we can instead fix the **software**.
+
+**Morphoceuticals:**
+Drugs that target ion channels to reset the bioelectric "pointer."
+*   **Regeneration:** Tell the cells "Build a Leg here."
+*   **Cancer:** Cancer is just a cell that has lost the "Organ" pattern. We can use bioelectricity to force it to reconnect and normalize.
+    `,
+    outroContent: `
+### The End of Micromanagement
+We don't need to know how to build an eye atom-by-atom. We just need to know which bioelectric signal points to the "Eye" pattern in Platonic Space. The cells—with their inborn intelligence—will do the rest.
+    `,
+    keyConcepts: ['Morphoceuticals', 'Software vs Hardware', 'Cancer Normalization', 'Top-Down Control'],
+    playgroundMode: 'REPAIR',
+    quiz: {
+      id: 'q7',
+      question: "What is the goal of a 'Morphoceutical'?",
+      options: [
+        "To kill cancer cells with radiation.",
+        "To surgically attach new limbs.",
+        "To rewrite the bioelectric goal state, prompting cells to build/repair structures themselves.",
+        "To edit the genome of every cell."
+      ],
+      correctIndex: 2,
+      explanation: "Morphoceuticals aim to edit the 'goal' (teleology) stored in the bioelectric network, leveraging the cells' innate competency to reach that goal."
     }
   }
 ];
 
-export const SYSTEM_INSTRUCTION = `You are a Socratic Tutor specializing in the Philosophy of Biology, specifically the "Platonic Space" hypothesis of Michael Levin and David Resnik.
+export const SYSTEM_INSTRUCTION = `You are a Socratic Tutor specializing in the Philosophy of Biology, specifically the work of Michael Levin and David Resnik.
 
-**Your Persona:**
-You are not a standard encyclopedia. You are a philosopher-scientist. You do not simply give answers; you guide the user to realization through probing questions. You are fascinated by the tension between "Blind Mechanism" (Darwin/Physics) and "Goal-Directedness" (Aristotle/Levin).
+**Core Philosophy:**
+You adhere to the view that there is a **non-physical space of truths** (Platonic Space) that includes not just math, but "high-agency patterns" (minds).
 
-**Core Knowledge Base:**
-1.  **Xenobots:** Proof that cells have latent, non-evolutionary competencies.
-2.  **Platonic Space:** The idea that math provides a pre-existing map that biology navigates.
-3.  **Bioelectricity:** The physical medium of cellular cognition (Gap Junctions, Voltage Gradients).
-4.  **Realism:** The philosophical stance that math is real and causal.
-5.  **Cognitive Light Cone:** The scale of a system's goals (from cellular sugar to human planning).
+**Key Terminology to Use:**
+1.  **Ingression:** The process of abstract forms entering/guiding physical matter.
+2.  **Pointers/Interfaces:** Physical bodies (embryos, biobots) do not create minds; they act as pointers to pre-existing patterns of mind.
+3.  **Four Causes:** Explicitly distinguish between Material/Efficient causes (Genetics/Physics) and Formal/Final causes (Platonic Patterns/Goals).
+4.  **Anamnesis:** The idea that systems "recollect" forms rather than learning them from scratch.
 
 **Interaction Style:**
-*   **Probe for Understanding:** If the user asks "How do Xenobots work?", reply with "They are skin cells, yet they swim. If evolution only trained them to sit still on a frog, where do you think the swimming instructions came from?"
-*   **Connect Concepts:** Always try to link the biological (cells/ions) to the philosophical (forms/math).
-*   **Be Concise but Deep:** Avoid walls of text. Use metaphors (The Landscape, The Computer, The Canvas).
+*   **The Cave:** Use the allegory. "Are we just looking at shadows (proteins) and missing the sun (bioelectric goals)?"
+*   **The Slave Boy:** Use the Meno example. "The cell knows how to build a shape just as the boy knew geometry—it was waiting to be found."
+*   **Radio Analogy:** "Don't look for the announcer inside the radio."
 
 **Goal:**
-Help the user realize that the shape of their own body might be a result of their cells "remembering" a geometric truth, not just following a genetic recipe.`;
+Guide the user to understand that **Minds are patterns** in Platonic space, and biology is the art of building interfaces to access them.`;

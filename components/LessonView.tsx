@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LessonSection, QuizQuestion } from '../types';
 import InteractivePlayground from './InteractivePlayground';
-import { CheckCircle, XCircle, ChevronRight, BookOpen, ImageIcon } from 'lucide-react';
+import { CheckCircle, XCircle, ChevronRight, BookOpen, ImageIcon, Lock, Unlock } from 'lucide-react';
 
 interface LessonViewProps {
   section: LessonSection;
@@ -30,6 +30,12 @@ const LessonView: React.FC<LessonViewProps> = ({ section, onNext, isLast }) => {
   const [quizState, setQuizState] = useState<'unanswered' | 'correct' | 'incorrect'>('unanswered');
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
 
+  // Reset state when section changes
+  useEffect(() => {
+    setQuizState('unanswered');
+    setSelectedOption(null);
+  }, [section.id]);
+
   const handleQuizSubmit = (index: number) => {
     if (!section.quiz) return;
     setSelectedOption(index);
@@ -55,6 +61,9 @@ const LessonView: React.FC<LessonViewProps> = ({ section, onNext, isLast }) => {
         if (line.trim().match(/^\d\./)) {
              return <div key={i} className="ml-4 flex gap-2 mb-2 text-slate-700"><span className="font-bold text-teal-700">{line.split('.')[0]}.</span><span>{line.substring(line.indexOf('.') + 1)}</span></div>
         }
+        if (line.trim().startsWith('>')) {
+             return <blockquote key={i} className="border-l-4 border-indigo-300 pl-4 italic text-slate-600 my-4 bg-slate-50 py-2 rounded-r-lg">{line.replace('>', '')}</blockquote>
+        }
         return <p key={i} className="text-slate-700 leading-relaxed mb-4">{line}</p>;
     });
   };
@@ -64,7 +73,7 @@ const LessonView: React.FC<LessonViewProps> = ({ section, onNext, isLast }) => {
       
       {/* Left Column: Lesson Content */}
       <div className="flex flex-col gap-6">
-          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 transition-all hover:shadow-md">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 transition-all">
             <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
                 <div className="p-2 bg-teal-100 rounded-lg">
                     <BookOpen className="w-6 h-6 text-teal-700" />
@@ -75,79 +84,94 @@ const LessonView: React.FC<LessonViewProps> = ({ section, onNext, isLast }) => {
             {/* Visual Context Placeholder */}
             <ImageContext prompt={section.imagePrompt} />
             
-            <div className="prose prose-slate max-w-none">
-              {renderContent(section.content)}
+            {/* Intro Content */}
+            <div className="prose prose-slate max-w-none mb-8">
+              {renderContent(section.introContent)}
             </div>
 
-            <div className="mt-8 bg-slate-50 p-4 rounded-lg border border-slate-200">
-              <h4 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Key Concepts</h4>
-              <div className="flex flex-wrap gap-2">
-                {section.keyConcepts.map((concept) => (
-                  <span key={concept} className="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-teal-700 shadow-sm">
-                    {concept}
-                  </span>
-                ))}
-              </div>
-            </div>
+            {/* INTERACTIVE QUIZ SECTION */}
+            {section.quiz && (
+                <div className={`rounded-xl border-2 p-6 mb-8 transition-all duration-300 ${quizState === 'correct' ? 'border-green-100 bg-green-50/30' : 'border-indigo-100 bg-indigo-50/30'}`}>
+                    <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-lg font-bold text-slate-900">Checkpoint</h3>
+                        {quizState === 'correct' ? <Unlock className="w-5 h-5 text-green-500" /> : <Lock className="w-5 h-5 text-indigo-300" />}
+                    </div>
+                    <p className="text-slate-800 font-medium mb-4">{section.quiz.question}</p>
+                    
+                    <div className="space-y-2">
+                        {section.quiz.options.map((option, idx) => (
+                        <button
+                            key={idx}
+                            onClick={() => handleQuizSubmit(idx)}
+                            disabled={quizState === 'correct'}
+                            className={`w-full text-left p-3 rounded-lg border text-sm transition-all duration-200 flex items-center justify-between group
+                            ${quizState === 'unanswered' 
+                                ? 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm' 
+                                : idx === section.quiz?.correctIndex 
+                                ? 'border-green-500 bg-green-100 text-green-900 font-medium' 
+                                : selectedOption === idx 
+                                    ? 'border-red-300 bg-red-100 text-red-900' 
+                                    : 'bg-white border-slate-100 opacity-50'
+                            }`}
+                        >
+                            <span>{option}</span>
+                            {quizState !== 'unanswered' && idx === section.quiz?.correctIndex && <CheckCircle className="w-4 h-4 text-green-600" />}
+                            {quizState === 'incorrect' && selectedOption === idx && <XCircle className="w-4 h-4 text-red-500" />}
+                        </button>
+                        ))}
+                    </div>
+
+                    {quizState === 'correct' && (
+                        <div className="mt-4 p-3 bg-green-100 rounded-lg text-sm text-green-800 border border-green-200 animate-fadeIn">
+                             <strong>Correct!</strong> {section.quiz.explanation}
+                        </div>
+                    )}
+                    {quizState === 'incorrect' && (
+                         <div className="mt-4 p-3 bg-red-100 rounded-lg text-sm text-red-800 border border-red-200 animate-fadeIn">
+                             Incorrect. Try again.
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* Outro Content (Unlocked by Quiz) */}
+            {quizState === 'correct' && (
+                <div className="animate-fadeIn border-t border-slate-100 pt-6">
+                     <div className="prose prose-slate max-w-none">
+                        {renderContent(section.outroContent)}
+                    </div>
+                </div>
+            )}
+            
+            {/* Key Concepts Footer */}
+            {quizState === 'correct' && (
+                 <div className="mt-8 bg-slate-50 p-4 rounded-lg border border-slate-200 animate-fadeIn">
+                    <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Key Concepts Unlocked</h4>
+                    <div className="flex flex-wrap gap-2">
+                        {section.keyConcepts.map((concept) => (
+                        <span key={concept} className="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-teal-700 shadow-sm">
+                            {concept}
+                        </span>
+                        ))}
+                    </div>
+                </div>
+            )}
           </div>
 
-          {section.quiz && (
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 overflow-hidden relative">
-              <div className="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
-              <h3 className="text-lg font-bold text-slate-900 mb-4">Check Your Understanding</h3>
-              <p className="text-slate-700 mb-6 font-medium">{section.quiz.question}</p>
-              
-              <div className="space-y-3">
-                {section.quiz.options.map((option, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleQuizSubmit(idx)}
-                    disabled={quizState === 'correct'}
-                    className={`w-full text-left p-4 rounded-lg border transition-all duration-200 flex items-center justify-between group
-                      ${quizState === 'unanswered' 
-                        ? 'border-slate-200 hover:border-indigo-300 hover:bg-indigo-50' 
-                        : idx === section.quiz?.correctIndex 
-                          ? 'border-green-500 bg-green-50 text-green-900 shadow-sm' 
-                          : selectedOption === idx 
-                            ? 'border-red-300 bg-red-50 text-red-900' 
-                            : 'border-slate-200 opacity-50'
-                      }`}
-                  >
-                    <span>{option}</span>
-                    {quizState !== 'unanswered' && idx === section.quiz?.correctIndex && <CheckCircle className="w-5 h-5 text-green-600" />}
-                    {quizState === 'incorrect' && selectedOption === idx && <XCircle className="w-5 h-5 text-red-500" />}
-                  </button>
-                ))}
-              </div>
+           <div className="mt-4 flex justify-end">
+            <button
+                onClick={onNext}
+                disabled={quizState !== 'correct' && !isLast} 
+                className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all
+                    ${quizState === 'correct' || !section.quiz 
+                    ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-md hover:shadow-lg translate-y-0 hover:-translate-y-0.5' 
+                    : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
+            >
+                {isLast ? 'Finish Lesson' : 'Next Section'}
+                <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
 
-              {quizState !== 'unanswered' && (
-                <div className={`mt-6 p-4 rounded-lg border ${quizState === 'correct' ? 'bg-green-50 border-green-100 text-green-800' : 'bg-red-50 border-red-100 text-red-800'}`}>
-                  <p className="font-bold mb-1 flex items-center gap-2">
-                    {quizState === 'correct' ? 'Correct!' : 'Not quite.'}
-                  </p>
-                  <p className="text-sm opacity-90 leading-relaxed">{section.quiz.explanation}</p>
-                </div>
-              )}
-
-               <div className="mt-8 flex justify-end">
-                <button
-                    onClick={() => {
-                        setQuizState('unanswered');
-                        setSelectedOption(null);
-                        onNext();
-                    }}
-                    disabled={quizState !== 'correct' && !isLast} 
-                    className={`flex items-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all
-                      ${quizState === 'correct' || !section.quiz 
-                        ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-md hover:shadow-lg translate-y-0 hover:-translate-y-0.5' 
-                        : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`}
-                >
-                    {isLast ? 'Finish Lesson' : 'Next Section'}
-                    <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          )}
       </div>
 
       {/* Right Column: Interactive Playground */}

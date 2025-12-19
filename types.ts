@@ -11,8 +11,9 @@ export type PlaygroundMode = 'AGGREGATION' | 'FORMS' | 'NETWORK' | 'MATH' | 'REP
 export interface LessonSection {
   id: string;
   title: string;
-  content: string; // Markdown-like or plain text
-  imagePrompt?: string; // For placeholder generation
+  introContent: string; // Text before the quiz
+  outroContent: string; // Text revealed after the quiz
+  imagePrompt?: string; 
   keyConcepts: string[];
   playgroundMode: PlaygroundMode;
   quiz?: QuizQuestion;
